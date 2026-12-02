@@ -15,15 +15,15 @@ window.TRENDHOEK_CONFIG = {
     ctaDisabled: 'Nog niet te koop',
     pendingPriceLabel: 'Prijs volgt',
     pendingPriceNote: 'Prijs wordt bevestigd',
-    livePriceNote: 'Incl. btw · vandaag aan actieprijs',
-    livePurchaseNote: 'Actieprijs vandaag: €19 incl. btw. Voeg toe aan je mand en reken daarna af.',
+    livePriceNote: 'Incl. btw · gratis bezorging',
+    livePurchaseNote: 'Actieprijs vandaag: €19 incl. btw. Vanaf 2 stuks krijg je 5% korting op je bestelling.',
     quantityMin: 1,
     quantityMax: 10,
     discountRule: {
-      label: 'Korting: €2 per 2 stuks',
+      label: '5% korting vanaf 2 stuks',
+      type: 'percentage',
       threshold: 2,
-      appliesEvery: 2,
-      amountPerStep: 2
+      percentage: 5
     },
     paymentUrl: '',
     paymentRequiredNote: 'Direct betalen is nog niet actief. Voeg eerst je Stripe/Mollie-betaallink toe in de configuratie.',

@@ -48,16 +48,28 @@ const quantityMax = Number.isInteger(product.quantityMax) ? product.quantityMax 
 
 const discountRule = product.discountRule || {};
 const discountThreshold = Number.isInteger(discountRule.threshold) ? discountRule.threshold : 2;
+const discountType = typeof discountRule.type === 'string' ? discountRule.type : 'amount_per_step';
 const discountAppliesEvery = Number.isInteger(discountRule.appliesEvery) ? discountRule.appliesEvery : 2;
 const discountAmountPerStep = typeof discountRule.amountPerStep === 'number' ? discountRule.amountPerStep : 2;
+const discountPercentage = typeof discountRule.percentage === 'number' ? discountRule.percentage : 5;
 
 let selectedQty = quantityMin;
 let cartQty = 0;
 
 const calculateDiscount = qty => {
-  if (qty < discountThreshold || discountAmountPerStep <= 0 || discountAppliesEvery <= 0) {
+  if (qty < discountThreshold) {
     return 0;
   }
+
+  if (discountType === 'percentage') {
+    const subtotal = qty * product.price;
+    return subtotal * (discountPercentage / 100);
+  }
+
+  if (discountAmountPerStep <= 0 || discountAppliesEvery <= 0) {
+    return 0;
+  }
+
   const steps = Math.floor(qty / discountAppliesEvery);
   return steps * discountAmountPerStep;
 };
@@ -94,9 +106,9 @@ const updateCartView = () => {
 
   if (cartDiscountNote) {
     if (cartQty > 0 && totals.discount > 0) {
-      cartDiscountNote.textContent = `Korting toegepast: -${formatPrice(totals.discount)}.`;
+      cartDiscountNote.textContent = `Korting toegepast: -${formatPrice(totals.discount)} (${discountType === 'percentage' ? `${discountPercentage}%` : 'actie'}).`;
     } else {
-      cartDiscountNote.textContent = discountRule.label || 'Korting: €2 per 2 stuks.';
+      cartDiscountNote.textContent = discountRule.label || '5% korting vanaf 2 stuks.';
     }
   }
 
@@ -180,7 +192,7 @@ if (checkoutButton) {
 
     if (hasCheckoutFallback) {
       const separator = product.checkoutUrl.includes('?') ? '&' : '?';
-      const orderDetails = `qty=${encodeURIComponent(String(cartQty))}&total=${encodeURIComponent(totals.total.toFixed(2))}`;
+      const orderDetails = `qty=${encodeURIComponent(String(cartQty))}&discount=${encodeURIComponent(totals.discount.toFixed(2))}&total=${encodeURIComponent(totals.total.toFixed(2))}`;
       window.location.href = `${product.checkoutUrl}${separator}${orderDetails}`;
     }
   });
