@@ -19,6 +19,7 @@ window.TRENDHOEK_CONFIG = {
     livePurchaseNote: 'Actieprijs vandaag: €19 incl. btw. Vanaf 2 stuks krijg je 5% korting op je bestelling.',
     quantityMin: 1,
     quantityMax: 10,
+    cartMax: 99,
     discountRule: {
       label: '5% korting vanaf 2 stuks',
       type: 'percentage',

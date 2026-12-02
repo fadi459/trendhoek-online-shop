@@ -45,6 +45,7 @@ const canSellDirect = liveEnabled;
 
 const quantityMin = Number.isInteger(product.quantityMin) ? product.quantityMin : 1;
 const quantityMax = Number.isInteger(product.quantityMax) ? product.quantityMax : 10;
+const cartMax = Number.isInteger(product.cartMax) ? product.cartMax : 99;
 
 const discountRule = product.discountRule || {};
 const discountThreshold = Number.isInteger(discountRule.threshold) ? discountRule.threshold : 2;
@@ -172,7 +173,7 @@ if (qtyIncrease) {
 
 if (addButton && canSellDirect) {
   addButton.addEventListener('click', () => {
-    cartQty = Math.min(quantityMax, cartQty + selectedQty);
+    cartQty = Math.min(cartMax, cartQty + selectedQty);
     updateCartView();
   });
 }
