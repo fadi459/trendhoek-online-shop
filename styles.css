@@ -130,6 +130,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .detail-cards article > span { color: #7d8974; font-size: 9px; letter-spacing: .14em; }
 .detail-cards h3 { margin: 18px 0 8px; font: 500 19px var(--serif); }
 .detail-cards p { margin: 0; color: #72756d; font-size: 12px; line-height: 1.8; }
+.reviews-section { max-width: 1040px; margin: 0 auto; padding: 18px 24px 82px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.review-card { padding: 20px; border: 1px solid #dfe5d8; background: #f7faf4; }
+.review-stars { margin: 0 0 10px; color: #6a7a5f; font-size: 15px; letter-spacing: .08em; }
+.review-card p { margin: 0; color: #535a52; font-size: 13px; line-height: 1.75; }
+.review-card small { display: block; margin-top: 12px; color: #72776f; font-size: 11px; }
+.reviews-footnote { margin: 16px 2px 0; color: #6f736b; font-size: 12px; }
 .faq-section { max-width: 870px; margin: 0 auto; padding: 70px 24px 90px; }
 .faq-section .section-heading { margin-bottom: 25px; }
 .faq-list details { border-top: 1px solid var(--line); }
@@ -204,6 +211,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .detail-cards article { min-height: 0; padding: 21px; }
   .detail-cards h3 { margin-top: 10px; }
   .faq-section { padding: 58px 21px 68px; }
+  .reviews-section { padding: 10px 21px 62px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 10px; }
   .newsletter-section { padding: 54px 19px; }
   .newsletter-section h2 { font-size: 29px; }
   .footer-main, .footer-business { align-items: flex-start; flex-direction: column; }
