@@ -27,6 +27,19 @@ const cartCount = document.querySelector('#cart-count');
 const cartTotal = document.querySelector('#cart-total');
 const cartDiscountNote = document.querySelector('#cart-discount-note');
 const checkoutButton = document.querySelector('#checkout-button');
+const soldCountBadge = document.querySelector('#sold-count-badge');
+const reviewRateBadge = document.querySelector('#review-rate-badge');
+const ratingBadge = document.querySelector('#rating-badge');
+const deliveryPill = document.querySelector('#delivery-pill');
+const reviewRatingValue = document.querySelector('#review-rating-value');
+const reviewCountLabel = document.querySelector('#review-count-label');
+const stockUrgency = document.querySelector('#stock-urgency');
+const stickyBuyPrice = document.querySelector('#sticky-buy-price');
+const stickyBuyNote = document.querySelector('#sticky-buy-note');
+const mobileBuyButton = document.querySelector('#mobile-buy-button');
+const checkoutHelper = document.querySelector('#checkout-helper');
+const productSchemaNode = document.querySelector('#product-schema');
+const faqSchemaNode = document.querySelector('#faq-schema');
 
 if (productTitle && product.name) {
   productTitle.textContent = product.name;
@@ -54,6 +67,40 @@ const discountType = typeof discountRule.type === 'string' ? discountRule.type :
 const discountAppliesEvery = Number.isInteger(discountRule.appliesEvery) ? discountRule.appliesEvery : 2;
 const discountAmountPerStep = typeof discountRule.amountPerStep === 'number' ? discountRule.amountPerStep : 2;
 const discountPercentage = typeof discountRule.percentage === 'number' ? discountRule.percentage : 5;
+const socialProof = product.socialProof || {};
+const inventoryCount = Number.isInteger(product.inventoryCount) ? Math.max(0, product.inventoryCount) : null;
+const lowStockThreshold = Number.isInteger(product.lowStockThreshold) ? product.lowStockThreshold : 15;
+const analyticsEnabled = product.analyticsEnabled !== false;
+
+const searchParams = new URLSearchParams(window.location.search);
+const trafficSource = (searchParams.get('utm_source') || '').toLowerCase();
+const trafficMedium = (searchParams.get('utm_medium') || '').toLowerCase();
+const hasFbClickId = searchParams.has('fbclid');
+const isCampaignTraffic = hasFbClickId
+  || ['facebook', 'instagram', 'meta'].includes(trafficSource)
+  || ['paid_social', 'social'].includes(trafficMedium);
+
+const trackEvent = (name, payload = {}) => {
+  if (!analyticsEnabled) {
+    return;
+  }
+
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: name, ...payload });
+  }
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, payload);
+  }
+};
+
+if (isCampaignTraffic) {
+  document.body.classList.add('campaign-mode');
+  trackEvent('campaign_landing_view', {
+    source: trafficSource || 'unknown',
+    medium: trafficMedium || 'unknown'
+  });
+}
 
 let selectedQty = quantityMin;
 let cartQty = 0;
@@ -139,10 +186,20 @@ if (priceLabel) {
     : (product.pendingPriceLabel || 'Prijs volgt');
 }
 
+if (stickyBuyPrice && liveEnabled) {
+  stickyBuyPrice.textContent = formatPrice(product.price);
+}
+
 if (priceNote) {
   priceNote.textContent = liveEnabled
     ? (product.livePriceNote || 'Incl. btw · verzendinfo bij checkout')
     : (product.pendingPriceNote || 'Prijs wordt bevestigd');
+}
+
+if (checkoutHelper) {
+  checkoutHelper.textContent = liveEnabled
+    ? 'Je gaat naar een veilige Stripe checkout om je bestelling te bevestigen.'
+    : 'Checkout wordt zichtbaar zodra bestellen actief is.';
 }
 
 if (normalPrice) {
@@ -156,10 +213,73 @@ if (normalPrice) {
 
 if (purchaseNote) {
   purchaseNote.textContent = canSellDirect
-    ? (product.livePurchaseNote || 'Voorraad en levertijd worden tijdens checkout bevestigd.')
+    ? (product.livePurchaseNote || 'Na klikken op afrekenen ga je veilig naar Stripe om je bestelling te bevestigen.')
     : (liveEnabled
       ? (product.paymentRequiredNote || 'Direct betalen is nog niet geconfigureerd.')
       : 'Bestellen en betalen is nog niet mogelijk. De AliExpress-vermelding is geen Trendhoek-verkoopprijs.');
+}
+
+if (stockUrgency) {
+  if (inventoryCount === null) {
+    stockUrgency.textContent = 'Snelle levering zolang voorraad beschikbaar is.';
+  } else if (inventoryCount === 0) {
+    stockUrgency.textContent = 'Tijdelijk uitverkocht.';
+  } else if (inventoryCount <= lowStockThreshold) {
+    stockUrgency.textContent = `Nog ${inventoryCount} op voorraad · op = op`;
+  } else {
+    stockUrgency.textContent = `${inventoryCount}+ op voorraad`;
+  }
+}
+
+if (stickyBuyNote && typeof product.deliveryPromise === 'string' && product.deliveryPromise.trim()) {
+  stickyBuyNote.textContent = product.deliveryPromise.trim().replace(/^🚚\s*/, '');
+}
+
+if (soldCountBadge && typeof socialProof.soldLabel === 'string' && socialProof.soldLabel.trim()) {
+  soldCountBadge.textContent = socialProof.soldLabel.trim();
+}
+
+if (reviewRateBadge) {
+  const recommendationRate = Number.isFinite(socialProof.recommendationRate)
+    ? Math.max(0, Math.min(100, socialProof.recommendationRate))
+    : null;
+
+  if (recommendationRate !== null) {
+    reviewRateBadge.textContent = `${recommendationRate}% beveelt dit aan`;
+  }
+}
+
+if (ratingBadge) {
+  const ratingValue = Number.isFinite(socialProof.ratingValue) ? socialProof.ratingValue : null;
+  const ratingCount = Number.isInteger(socialProof.ratingCount) && socialProof.ratingCount > 0
+    ? socialProof.ratingCount
+    : null;
+
+  if (ratingValue !== null && ratingCount !== null) {
+    ratingBadge.textContent = `${ratingValue.toFixed(1)}/5 score (${ratingCount}+ reviews)`;
+  } else if (ratingValue !== null) {
+    ratingBadge.textContent = `${ratingValue.toFixed(1)}/5 score`;
+  }
+}
+
+if (deliveryPill && typeof product.deliveryPromise === 'string' && product.deliveryPromise.trim()) {
+  deliveryPill.textContent = product.deliveryPromise.trim();
+}
+
+if (reviewRatingValue) {
+  const ratingValue = Number.isFinite(socialProof.ratingValue) ? socialProof.ratingValue : null;
+  if (ratingValue !== null) {
+    reviewRatingValue.textContent = `${ratingValue.toFixed(1)}/5`;
+  }
+}
+
+if (reviewCountLabel) {
+  const ratingCount = Number.isInteger(socialProof.ratingCount) && socialProof.ratingCount > 0
+    ? socialProof.ratingCount
+    : null;
+  if (ratingCount !== null) {
+    reviewCountLabel.textContent = `${ratingCount}+`;
+  }
 }
 
 if (qtyDecrease) {
@@ -180,32 +300,145 @@ if (addButton && canSellDirect) {
   addButton.addEventListener('click', () => {
     cartQty = Math.min(cartMax, cartQty + selectedQty);
     updateCartView();
+    trackEvent('add_to_cart', {
+      quantity: selectedQty,
+      cart_quantity: cartQty,
+      value: cartQty * (product.price || 0)
+    });
+  });
+}
+
+if (mobileBuyButton) {
+  mobileBuyButton.disabled = !canSellDirect;
+  mobileBuyButton.addEventListener('click', () => {
+    if (!canSellDirect) {
+      return;
+    }
+    cartQty = Math.min(cartMax, cartQty + selectedQty);
+    updateCartView();
+    document.querySelector('#cart-summary')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    trackEvent('sticky_buy_click', {
+      quantity: selectedQty,
+      cart_quantity: cartQty
+    });
   });
 }
 
 if (checkoutButton) {
+  if (canSellDirect) {
+    checkoutButton.textContent = 'Ga naar veilige Stripe checkout';
+  }
+
   checkoutButton.addEventListener('click', () => {
     if (!liveEnabled || cartQty <= 0) {
       return;
     }
 
     const totals = calculateCartTotals(cartQty);
+    trackEvent('begin_checkout', {
+      quantity: cartQty,
+      value: totals.total,
+      discount: totals.discount
+    });
+
+    checkoutButton.classList.add('is-loading');
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = 'Doorsturen naar Stripe…';
 
     if (hasDirectPaymentUrl) {
-      window.location.href = product.paymentUrl;
+      window.setTimeout(() => {
+        window.location.href = product.paymentUrl;
+      }, 120);
       return;
     }
 
     if (hasCheckoutFallback) {
       const separator = product.checkoutUrl.includes('?') ? '&' : '?';
       const orderDetails = `qty=${encodeURIComponent(String(cartQty))}&discount=${encodeURIComponent(totals.discount.toFixed(2))}&total=${encodeURIComponent(totals.total.toFixed(2))}`;
-      window.location.href = `${product.checkoutUrl}${separator}${orderDetails}`;
+      window.setTimeout(() => {
+        window.location.href = `${product.checkoutUrl}${separator}${orderDetails}`;
+      }, 120);
     }
   });
 }
 
+const buildStructuredData = () => {
+  const productPrice = hasValidPrice(product.price) ? product.price : null;
+  const ratingValue = Number.isFinite(socialProof.ratingValue) ? socialProof.ratingValue : null;
+  const ratingCount = Number.isInteger(socialProof.ratingCount) && socialProof.ratingCount > 0
+    ? socialProof.ratingCount
+    : null;
+
+  if (productSchemaNode && productPrice !== null) {
+    const productSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name || 'Fietsachterlicht met richtingaanwijzers',
+      image: [
+        new URL('product-media/fietslicht-01.avif', window.location.href).href,
+        new URL('product-media/fietslicht-02.avif', window.location.href).href,
+        new URL('product-media/fietslicht-03.avif', window.location.href).href
+      ],
+      description: 'Oplaadbare fietsachterlamp met draadloze afstandsbediening en LED-richtingaanwijzers.',
+      brand: {
+        '@type': 'Brand',
+        name: 'Trendhoek'
+      },
+      offers: {
+        '@type': 'Offer',
+        url: window.location.href,
+        priceCurrency: product.currency || 'EUR',
+        price: productPrice,
+        availability: liveEnabled && inventoryCount !== 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition'
+      }
+    };
+
+    if (ratingValue !== null && ratingCount !== null) {
+      productSchema.aggregateRating = {
+        '@type': 'AggregateRating',
+        ratingValue,
+        reviewCount: ratingCount
+      };
+    }
+
+    productSchemaNode.textContent = JSON.stringify(productSchema);
+  }
+
+  if (faqSchemaNode) {
+    const faqItems = Array.from(document.querySelectorAll('.faq-list details'))
+      .map(item => {
+        const q = item.querySelector('summary')?.childNodes?.[0]?.textContent?.trim();
+        const a = item.querySelector('p')?.textContent?.trim();
+        if (!q || !a) {
+          return null;
+        }
+        return {
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: a
+          }
+        };
+      })
+      .filter(Boolean);
+
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems
+    };
+
+    faqSchemaNode.textContent = JSON.stringify(faqSchema);
+  }
+};
+
 updateQtyView();
 updateCartView();
+buildStructuredData();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');

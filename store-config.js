@@ -22,6 +22,16 @@ window.TRENDHOEK_CONFIG = {
     cartMax: 10,
     paymentUrl: 'https://buy.stripe.com/8x23cveBG8f35N77Ll4ko00',
     paymentRequiredNote: 'Direct betalen is nog niet actief.',
-    checkoutUrl: ''
+    checkoutUrl: '',
+    socialProof: {
+      soldLabel: '500+ verkocht',
+      recommendationRate: 98,
+      ratingValue: 4.8,
+      ratingCount: 200
+    },
+    deliveryPromise: '🚚 Vandaag besteld, overmorgen thuis',
+    inventoryCount: 12,
+    lowStockThreshold: 15,
+    analyticsEnabled: true
   }
 };

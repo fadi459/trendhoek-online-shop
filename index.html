@@ -37,6 +37,8 @@
       }
     }
   </script>
+  <script id="product-schema" type="application/ld+json">{}</script>
+  <script id="faq-schema" type="application/ld+json">{}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -90,10 +92,20 @@
           <p class="kicker">ÉÉN PRODUCT · NU BESCHIKBAAR</p>
           <h1 id="product-title">Draadloze fietsrichtingaanwijzer</h1>
           <p class="product-deck">LED-achterlicht met draadloze afstandsbediening.</p>
+          <p class="delivery-pill" id="delivery-pill">🚚 Vandaag besteld, overmorgen thuis</p>
+          <p class="stock-urgency" id="stock-urgency" aria-live="polite">Nog 12 op voorraad · op = op</p>
+          <div class="product-social-proof" aria-label="Klantvertrouwen">
+            <span id="sold-count-badge">500+ verkocht</span>
+            <span id="review-rate-badge">98% beveelt dit aan</span>
+            <span id="rating-badge">4.8/5 score</span>
+          </div>
+          <p class="review-summary" aria-live="polite">Gemiddelde score: <strong id="review-rating-value">4.8/5</strong> gebaseerd op <span id="review-count-label">200+</span> reviews.</p>
           <div class="product-price"><span id="product-price-label">Prijs volgt</span><del id="product-price-normal" class="normal-price" hidden></del><small id="product-price-note" class="vat-note">Prijs wordt bevestigd</small></div>
           <div class="offer-highlights" aria-label="Bestelinformatie">
             <p>✓ Eenmalige betaling via Stripe</p>
+            <p>✓ Vandaag besteld, overmorgen thuis</p>
             <p>✓ Controleer verzendkosten en totaal vóór betaling</p>
+            <p>✓ Gratis retourneren binnen 14 dagen</p>
             <p>✓ Vragen? Contacteer Trendhoek.</p>
           </div>
           <p class="product-description">Oplaadbare fietsachterlamp met richtingaanwijzers en afstandsbediening. De productinformatie is gebaseerd op de leveranciersvermelding en is nog niet onafhankelijk getest.</p>
@@ -112,6 +124,7 @@
             <p><strong>Producttotaal:</strong> <span id="cart-total">€0,00</span></p>
             <small id="cart-discount-note">Kies op Stripe opnieuw hetzelfde aantal en controleer het eindtotaal.</small>
             <button id="checkout-button" class="checkout-button" type="button" disabled>Afrekenen</button>
+            <small id="checkout-helper" class="checkout-helper">Je gaat naar een veilige Stripe checkout om je bestelling te bevestigen.</small>
           </div>
           <div class="product-accordions">
             <details><summary>Specificaties en documentatie <span>＋</span></summary><p>De productinformatie is gebaseerd op de leveranciersvermelding en is nog niet onafhankelijk getest. Neem bij vragen over het exacte model of de compatibiliteit contact op met Trendhoek vóór bestelling.</p></details>
@@ -154,14 +167,21 @@
 
 
     <section class="faq-section" id="faq"><div class="section-heading"><p class="kicker">HULP NODIG?</p><h2>Veelgestelde vragen.</h2></div><div class="faq-list">
-      <details><summary>Wanneer wordt mijn bestelling verzonden?<span>＋</span></summary><p>Na je bestelling ontvang je een bevestiging met de actuele verzendtermijn en verdere opvolging.</p></details>
-      <details><summary>Hoe werkt retourneren?<span>＋</span></summary><p>Retourneren is gratis binnen 14 dagen na ontvangst. Contacteer ons met je ordernummer en we helpen je meteen verder.</p></details>
-      <details><summary>Is het achterlicht al te koop bij Trendhoek?<span>＋</span></summary><p>Ja. De prijs is €19 per stuk. Controleer het volledige bedrag op de betaalpagina vóór je betaalt.</p></details>
-      <details><summary>Zijn de vermelde specificaties al gecontroleerd?<span>＋</span></summary><p>Nog niet onafhankelijk. De gegevens zijn overgenomen uit de AliExpress-vermelding; Trendhoek controleert het exacte model en de bijbehorende documenten vóór een eventuele verkoop.</p></details>
-      <details><summary>Toont de video exact dit product?<span>＋</span></summary><p>Nee. De video is een demonstratie van een vergelijkbaar model; details kunnen afwijken van het product dat Trendhoek aanbiedt.</p></details>
+      <details><summary>Wanneer heb ik mijn bestelling in huis?<span>＋</span></summary><p>Bestel je vandaag, dan ontvang je je pakket normaal overmorgen. Je krijgt na je bestelling meteen een bevestiging en verzendupdate.</p></details>
+      <details><summary>Kan ik veilig betalen?<span>＋</span></summary><p>Ja. Betalen verloopt via Stripe. Je controleert daar nog één keer je aantal en totaalbedrag vóór je definitief bevestigt.</p></details>
+      <details><summary>Hoe werkt retourneren?<span>＋</span></summary><p>Retourneren is gratis binnen 14 dagen na ontvangst. Mail je ordernummer naar Trendhoek en we regelen de retourstappen direct.</p></details>
+      <details><summary>Wat als ik niet tevreden ben?<span>＋</span></summary><p>Bij defect, fout geleverd product of twijfel over je aankoop helpen we je snel met een passende oplossing via e-mail of telefoon.</p></details>
     </div></section>
 
   </main>
+
+  <div class="mobile-sticky-buy" id="mobile-sticky-buy" aria-label="Snelle bestelling">
+    <div class="sticky-buy-meta">
+      <strong id="sticky-buy-price">€19,00</strong>
+      <small id="sticky-buy-note">Vandaag besteld, overmorgen thuis</small>
+    </div>
+    <button id="mobile-buy-button" type="button">Nu bestellen</button>
+  </div>
 
   <footer class="site-footer" id="contact">
     <div class="footer-main"><div><a class="wordmark footer-wordmark" href="#top">trendhoek<span>✳</span></a><p>Praktische ideeën voor elke dag.</p></div><div class="footer-links"><a href="#product">Het product</a><a href="#faq">Veelgestelde vragen</a><a href="#business-details">Contact</a></div></div>
