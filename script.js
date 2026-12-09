@@ -192,12 +192,6 @@ if (checkoutButton) {
     const totals = calculateCartTotals(cartQty);
 
     if (hasDirectPaymentUrl) {
-      const confirmed = window.confirm(
-        `Je winkelmand bevat ${cartQty} ${cartQty === 1 ? 'stuk' : 'stuks'} (${formatPrice(totals.total)}). De betaallink neemt dit aantal niet automatisch over. Kies op Stripe opnieuw ${cartQty} ${cartQty === 1 ? 'stuk' : 'stuks'} en controleer het eindtotaal. Doorgaan?`
-      );
-      if (!confirmed) {
-        return;
-      }
       window.location.href = product.paymentUrl;
       return;
     }
