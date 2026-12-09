@@ -1,33 +1,27 @@
 /*
-  Trendhoek toont voorlopig één productconcept.
-  De verkoopprijs is leeg en bestellen blijft uitgeschakeld tot product,
-  documentatie, voorraad, verzending en checkout zijn bevestigd.
+  Trendhoek verkoopt één product via een Stripe Payment Link.
+  De Stripe-checkout is ingesteld op één artikel per bestelling.
+  Controleer productdocumentatie, voorraad, levering en retourafhandeling.
 */
 window.TRENDHOEK_CONFIG = {
   product: {
-    name: 'Draadloze fietsrichtingaanwijzer met LED-achterlicht',
+    name: 'Oplaadbare fietslamp met richtingaanwijzers',
     aliexpressItemId: '1005009328940235',
     price: 19,
-    compareAtPrice: 29.99,
+    compareAtPrice: null,
     currency: 'EUR',
     enabled: true,
-    ctaEnabled: 'Voeg toe aan mand',
+    ctaEnabled: 'In winkelmand',
     ctaDisabled: 'Nog niet te koop',
     pendingPriceLabel: 'Prijs volgt',
     pendingPriceNote: 'Prijs wordt bevestigd',
-    livePriceNote: 'Incl. btw · gratis bezorging',
-    livePurchaseNote: 'Actieprijs vandaag: €19 incl. btw. Vanaf 2 stuks krijg je 5% korting op je bestelling.',
+    livePriceNote: '€19 per stuk · controleer het totaal op Stripe',
+    livePurchaseNote: 'Je bestelt één fietslamp voor €19. Controleer verzendkosten, eventuele belastingen en het eindtotaal op de Stripe-betaalpagina.',
     quantityMin: 1,
-    quantityMax: 10,
-    cartMax: 99,
-    discountRule: {
-      label: '5% korting vanaf 2 stuks',
-      type: 'percentage',
-      threshold: 2,
-      percentage: 5
-    },
-    paymentUrl: '',
-    paymentRequiredNote: 'Direct betalen is nog niet actief. Voeg eerst je Stripe/Mollie-betaallink toe in de configuratie.',
-    checkoutUrl: 'mailto:Trendhoek1@gmail.com?subject=Bestelling%20fietsrichtingaanwijzer'
+    quantityMax: 1,
+    cartMax: 1,
+    paymentUrl: 'https://buy.stripe.com/8x23cveBG8f35N77Ll4ko00',
+    paymentRequiredNote: 'Direct betalen is nog niet actief.',
+    checkoutUrl: ''
   }
 };

@@ -22,6 +22,7 @@ const purchaseNote = document.querySelector('#purchase-note');
 const qtyDecrease = document.querySelector('#qty-decrease');
 const qtyIncrease = document.querySelector('#qty-increase');
 const qtyValue = document.querySelector('#qty-value');
+const quantityControls = document.querySelector('.quantity');
 const cartCount = document.querySelector('#cart-count');
 const cartTotal = document.querySelector('#cart-total');
 const cartDiscountNote = document.querySelector('#cart-discount-note');
@@ -109,7 +110,7 @@ const updateCartView = () => {
     if (cartQty > 0 && totals.discount > 0) {
       cartDiscountNote.textContent = `Korting toegepast: -${formatPrice(totals.discount)} (${discountType === 'percentage' ? `${discountPercentage}%` : 'actie'}).`;
     } else {
-      cartDiscountNote.textContent = discountRule.label || '5% korting vanaf 2 stuks.';
+      cartDiscountNote.textContent = discountRule.label || 'Controleer verzendkosten en het eindtotaal op de betaalpagina.';
     }
   }
 
@@ -117,6 +118,10 @@ const updateCartView = () => {
     checkoutButton.disabled = !(liveEnabled && canCheckout && cartQty > 0);
   }
 };
+
+if (quantityControls && quantityMax <= quantityMin) {
+  quantityControls.hidden = true;
+}
 
 if (addButton) {
   addButton.disabled = !canSellDirect;
