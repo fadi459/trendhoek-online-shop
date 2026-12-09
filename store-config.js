@@ -1,6 +1,6 @@
 /*
   Trendhoek verkoopt één product via een Stripe Payment Link.
-  De Stripe-checkout is ingesteld op één artikel per bestelling.
+  De website stuurt klanten naar Stripe om daar het aantal te kiezen.
   Controleer productdocumentatie, voorraad, levering en retourafhandeling.
 */
 window.TRENDHOEK_CONFIG = {
@@ -15,8 +15,8 @@ window.TRENDHOEK_CONFIG = {
     ctaDisabled: 'Nog niet te koop',
     pendingPriceLabel: 'Prijs volgt',
     pendingPriceNote: 'Prijs wordt bevestigd',
-    livePriceNote: '€19 per stuk · controleer het totaal op Stripe',
-    livePurchaseNote: 'Je bestelt één fietslamp voor €19. Controleer verzendkosten, eventuele belastingen en het eindtotaal op de Stripe-betaalpagina.',
+    livePriceNote: '€19 per stuk · kies aantal bij afrekenen',
+    livePurchaseNote: 'Kies het aantal op de Stripe-betaalpagina. De prijs is €19 per stuk; controleer verzendkosten, eventuele belastingen en het eindtotaal vóór betaling.',
     quantityMin: 1,
     quantityMax: 1,
     cartMax: 1,

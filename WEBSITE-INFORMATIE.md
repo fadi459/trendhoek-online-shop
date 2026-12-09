@@ -2,7 +2,7 @@
 
 ## Huidige status
 
-De site biedt één product aan: een oplaadbare fietslamp met richtingaanwijzers. De prijs is ingesteld op €19 per stuk en de knop leidt naar een live Stripe Payment Link. De Stripe-link is voor één artikel per bestelling; de site geeft geen meerstuks-korting door. De betaal- en verzendinstellingen van de live Stripe-link moeten vóór verkoop worden gecontroleerd.
+De site biedt één product aan: een oplaadbare fietslamp met richtingaanwijzers. De prijs is ingesteld op €19 per stuk en de knop leidt naar een live Stripe Payment Link. De Stripe-link laat de klant het aantal per bestelling aanpassen; de site geeft geen meerstuks-korting door. De betaal- en verzendinstellingen van de live Stripe-link moeten vóór verkoop worden gecontroleerd.
 
 De productinformatie komt uit de AliExpress-vermelding die de eigenaar doorgaf (item `1005009328940235`). De zeven afbeeldingen in `product-media/` zijn door de eigenaar aangeleverde marktplaatsafbeeldingen van 220 × 220 px. Controleer dat ze de geleverde uitvoering tonen en dat commercieel hergebruik is toegestaan. De YouTube-video toont een vergelijkbaar model, niet bevestigd als exact hetzelfde product. Er is geen onafhankelijke producttest of bevestiging van voorraad, levertijd of conformiteitsdocumentatie vastgelegd.
 
@@ -22,6 +22,6 @@ De productinformatie komt uit de AliExpress-vermelding die de eigenaar doorgaf (
 - Productnaam en item-ID staan in `store-config.js`.
 - Producttekst en bedrijfsgegevens staan in `index.html`.
 - `product-concept.svg` is uitsluitend een conceptillustratie, geen foto van de verkoopwaar.
-- De prijs staat op €19 en `paymentUrl` wijst naar de live Stripe-link; de checkout is ingesteld op één artikel per bestelling.
+- De prijs staat op €19 en `paymentUrl` wijst naar de live Stripe-link; de Stripe-betaalpagina laat klanten de hoeveelheid kiezen.
 - Verifieer vóór verkoop de exacte productuitvoering, EU-conformiteitsdocumenten, voorraad, levertijd, verzendkosten en retourafhandeling.
 - De pagina staat op `index, follow`; controleer of dit gewenst is zolang product- en documentatieverificatie nog openstaan.

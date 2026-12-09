@@ -110,7 +110,7 @@ const updateCartView = () => {
     if (cartQty > 0 && totals.discount > 0) {
       cartDiscountNote.textContent = `Korting toegepast: -${formatPrice(totals.discount)} (${discountType === 'percentage' ? `${discountPercentage}%` : 'actie'}).`;
     } else {
-      cartDiscountNote.textContent = discountRule.label || 'Controleer verzendkosten en het eindtotaal op de betaalpagina.';
+      cartDiscountNote.textContent = discountRule.label || 'Kies het aantal op Stripe en controleer daar het eindtotaal.';
     }
   }
 
