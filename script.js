@@ -110,7 +110,7 @@ const updateCartView = () => {
     if (cartQty > 0 && totals.discount > 0) {
       cartDiscountNote.textContent = `Korting toegepast: -${formatPrice(totals.discount)} (${discountType === 'percentage' ? `${discountPercentage}%` : 'actie'}).`;
     } else {
-      cartDiscountNote.textContent = discountRule.label || 'Kies het aantal op Stripe en controleer daar het eindtotaal.';
+      cartDiscountNote.textContent = discountRule.label || 'Kies op Stripe opnieuw hetzelfde aantal en controleer het eindtotaal.';
     }
   }
 
@@ -192,6 +192,12 @@ if (checkoutButton) {
     const totals = calculateCartTotals(cartQty);
 
     if (hasDirectPaymentUrl) {
+      const confirmed = window.confirm(
+        `Je winkelmand bevat ${cartQty} ${cartQty === 1 ? 'stuk' : 'stuks'} (${formatPrice(totals.total)}). De betaallink neemt dit aantal niet automatisch over. Kies op Stripe opnieuw ${cartQty} ${cartQty === 1 ? 'stuk' : 'stuks'} en controleer het eindtotaal. Doorgaan?`
+      );
+      if (!confirmed) {
+        return;
+      }
       window.location.href = product.paymentUrl;
       return;
     }
